@@ -108,3 +108,6 @@ htmlcov/
 # ============================================
 *.manifest
 *.spec
+
+# Frontend build tooling (the built bundle in web/static/vendor is committed)
+frontend/node_modules/

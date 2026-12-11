@@ -2,6 +2,11 @@
 
 Implementation history for the Research Agent project.
 
+## December 11, 2026
+- **Document workspace (first slice)** — `--mode workspace`: FastAPI + htmx shell with a chat panel (left or right) and a TipTap document in the centre; the agent's edits arrive as accept/reject suggestions; Gradio mounted at `/legacy` ([design and plan](WORKSPACE.md))
+- **Demo agent** — `--demo` runs the workspace with a scripted agent and no models
+- **34 new tests** — 20 backend tests, 14 browser tests that click and type through the page
+
 ## February 22, 2026
 - **SQLite Metadata Index** — dual-write/delegated-read layer (`KBMetadataStore`) alongside ChromaDB; `list_papers()`, `get_stats()`, `list_notes()` now hit SQLite instead of scanning all chunks ([rationale](STORAGE_PHILOSOPHY.md))
 - **Auto-rebuild** — if SQLite index is empty but ChromaDB has data, rebuilds automatically on startup

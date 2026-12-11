@@ -1,0 +1,24 @@
+{
+  "name": "research-agent-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Editor bundle for the research agent document workspace",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.35.2",
+    "@tiptap/extension-code-block": "3.35.2",
+    "@tiptap/extensions": "3.35.2",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
+    "htmx-ext-sse": "2.2.4",
+    "htmx.org": "2.0.11",
+    "turndown": "7.2.5"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

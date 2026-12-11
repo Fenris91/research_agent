@@ -139,11 +139,21 @@ def main():
     )
     parser.add_argument(
         "--mode",
-        choices=["ui", "cli", "check"],
+        choices=["ui", "workspace", "cli", "check"],
         default="ui",
-        help="Run mode: ui (Gradio), cli (command line), check (verify setup)",
+        help=(
+            "Run mode: ui (Gradio), workspace (chat + editable document), "
+            "cli (command line), check (verify setup)"
+        ),
     )
-    parser.add_argument("--port", type=int, default=7860, help="Port for UI mode")
+    parser.add_argument(
+        "--port", type=int, default=None, help="Port (default 7860 for ui, 7870 for workspace)"
+    )
+    parser.add_argument(
+        "--demo",
+        action="store_true",
+        help="Workspace mode only: use the scripted demo agent, loading no models",
+    )
     parser.add_argument(
         "--share", action="store_true", help="Create public Gradio link"
     )
@@ -157,7 +167,9 @@ def main():
     if args.mode == "check":
         run_checks()
     elif args.mode == "ui":
-        run_ui(config, args.port, args.share, args.host)
+        run_ui(config, args.port or 7860, args.share, args.host)
+    elif args.mode == "workspace":
+        run_workspace(config, args.port or 7870, args.host, args.demo)
     elif args.mode == "cli":
         run_cli(config)
 
@@ -274,6 +286,22 @@ def run_ui(config: dict, port: int, share: bool, host: str = None):
     from research_agent.ui import launch_app
 
     launch_app(agent=agent, port=port, share=share, host=host)
+
+
+def run_workspace(config: dict, port: int, host: str = None, demo: bool = False):
+    """Launch the document workspace (FastAPI + htmx), with Gradio at /legacy."""
+    from research_agent.web import launch_web_app
+
+    if demo:
+        from research_agent.web.bridge import DemoBridge
+
+        print("Starting the workspace with the scripted demo agent...")
+        launch_web_app(port=port, host=host, bridge=DemoBridge(), mount_legacy=False)
+        return
+
+    print("Starting Research Agent workspace...")
+    agent = build_agent_from_config(config)
+    launch_web_app(agent=agent, port=port, host=host)
 
 
 def run_cli(config: dict):

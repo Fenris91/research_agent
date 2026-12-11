@@ -1,0 +1,18 @@
+<div class="msg-md{% if error %} is-error{% endif %}">{{ reply_html | safe }}</div>
+{% if sources %}
+<details class="sources">
+  <summary>{{ sources | length }} source{{ "" if sources | length == 1 else "s" }}</summary>
+  <ul>
+    {% for s in sources %}
+    <li>{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}{% if s.authors %} — {{ s.authors }}{% endif %}{% if s.year %} ({{ s.year }}){% endif %}</li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}
+{% if ops_json %}<div class="doc-ops" hidden data-turn="{{ turn }}" data-ops="{{ ops_json }}"></div>{% endif %}
+{% if live %}
+<p class="ops-result" hidden></p>
+{% elif ops_count %}
+<p class="ops-result">Proposed {{ ops_count }} change{{ "" if ops_count == 1 else "s" }} in the document.</p>
+{% endif %}
+{% if mode == "ask" and not error %}<button type="button" class="link-btn" data-add-to-doc>Add to document</button>{% endif %}

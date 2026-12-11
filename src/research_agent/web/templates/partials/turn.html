@@ -1,0 +1,4 @@
+{% include "partials/user.html" %}
+<div class="msg agent" data-turn="{{ turn }}" hx-ext="sse" sse-connect="/chat/stream/{{ turn }}" sse-close="done">
+  <div class="msg-body" sse-swap="message">{{ initial | safe }}</div>
+</div>

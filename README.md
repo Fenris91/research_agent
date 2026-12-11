@@ -31,6 +31,17 @@ python -m research_agent.main --mode ui
 
 The UI launches at `localhost:7860` (auto-increments if busy). LLM provider is auto-detected from available API keys (Groq free tier, OpenAI, Ollama).
 
+### Document workspace (preview)
+
+A second interface puts a chat panel beside a document that you and the agent both edit. The agent's edits arrive as suggestions you accept or reject.
+
+```bash
+python -m research_agent.main --mode workspace          # localhost:7870, classic UI at /legacy
+python -m research_agent.main --mode workspace --demo   # scripted agent, no models needed
+```
+
+See [docs/WORKSPACE.md](docs/WORKSPACE.md).
+
 ## Knowledge Explorer
 
 Interactive graph visualization of your research landscape:
