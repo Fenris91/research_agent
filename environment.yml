@@ -70,6 +70,11 @@ dependencies:
 
       # UI
       - gradio>=4.25.0
+      # Document workspace
+      - fastapi>=0.115.0
+      - uvicorn>=0.30.0
+      - python-multipart>=0.0.9
+      - markdown-it-py>=3.0.0
       - plotly>=5.20.0
 
       # Utilities

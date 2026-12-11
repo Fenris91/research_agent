@@ -1,0 +1,4 @@
+<div class="msg user">
+  <div class="msg-body">{{ message }}</div>
+  {% if selection %}<div class="msg-quote" title="The passage that was selected">{{ selection.text | truncate(140, true, "…") }}</div>{% endif %}
+</div>

@@ -12,6 +12,7 @@ Visual exploration via a D3.js knowledge graph ("Knowledge Explorer").
 - LLM: Groq free tier (default), OpenAI, Ollama — auto-detected
 - Agent: LangGraph
 - UI: Gradio 6.4 (dark theme, fullscreen adaptive layout)
+- Workspace UI (new, in progress): FastAPI + htmx shell with a TipTap document editor — see [WORKSPACE.md](docs/WORKSPACE.md)
 - Graph: D3.js v7 force-directed graph in iframe (srcdoc)
 
 ## Code Structure
@@ -28,12 +29,14 @@ src/research_agent/
 ├── processors/    # PDF ingestion
 ├── tools/         # Academic search APIs (Semantic Scholar, OpenAlex)
 ├── ui/            # Gradio interface (app.py is the main UI)
+├── web/           # Document workspace: FastAPI app, agent bridge, templates, static bundle
 └── main.py        # Entry point + provider auto-detection
 configs/
 ├── config.yaml              # Main config
 └── field_domain_mapping.json # Field→domain mapping (auto-expanded by LLM)
 scripts/
 └── seed_test_data.py        # Seeds David Harvey papers into KB
+frontend/                    # Source + build for the workspace editor bundle (npm run build)
 ```
 
 ## Running
@@ -45,6 +48,12 @@ uv run python -m research_agent.main --mode ui
 conda activate llm311
 python -m research_agent.main --mode ui
 # Auto-finds available port starting at 7860
+```
+
+Document workspace (chat panel + editable document, Gradio stays reachable at `/legacy`):
+```bash
+uv run python -m research_agent.main --mode workspace          # real agent, port 7870
+uv run python -m research_agent.main --mode workspace --demo   # scripted agent, loads no models
 ```
 
 ## Knowledge Explorer
@@ -70,6 +79,7 @@ python -m research_agent.main --mode ui
 
 ## Docs
 - [ROADMAP.md](docs/ROADMAP.md) — active priorities and future ideas
+- [WORKSPACE.md](docs/WORKSPACE.md) — the document workspace: how suggestions work, how to build and test it, and the plan
 - [DATA_SOURCES.md](docs/DATA_SOURCES.md) — API landscape (OpenAlex, Semantic Scholar, CrossRef, Unpaywall, CORE)
 - [STORAGE_PHILOSOPHY.md](docs/STORAGE_PHILOSOPHY.md) — vectors for meaning, tables for facts: the dual-write architecture
 - [CHANGELOG.md](docs/CHANGELOG.md) — implementation history by date

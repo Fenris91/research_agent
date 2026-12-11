@@ -2,6 +2,16 @@
 
 Active priorities and future ideas for the Research Agent.
 
+## Document Workspace
+
+Chat panel beside a document the agent and the person both edit; agent edits arrive as
+accept/reject suggestions. Full plan and known limits: [WORKSPACE.md](WORKSPACE.md).
+
+- [x] **First slice** — mirrorable chat + document shell (FastAPI + htmx + TipTap), suggestions with accept/reject/undo, Ask mode, graph tab, Gradio at `/legacy`
+- [ ] **Stage 1: working surface** — several documents, version history, finer suggestions, streaming, export
+- [ ] **Stage 2: knowledge base in the document** — citation chips, full pipeline for edit turns, graph ↔ document, margin comments
+- [ ] **Stage 3: retire Gradio** — move the remaining tabs, make the workspace the default
+
 ## High Priority — Web Sources & LLM Integrations
 
 - [x] **Auto-Save Web Results from Researcher Lookup** — save DuckDuckGo results to `web_sources`, "Save to KB" button next to each result
